@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>你的另一半，应该是哪种人？</title>
+<meta name="description" content="25 道关于你自己性格与爱好的选择题，从 16 种伴侣人格类型中算出最适合你的三种人：附匹配度、契合点、需要磨合的地方和相处建议。约 3 分钟。">
+<meta property="og:title" content="你的另一半，应该是哪种人？">
+<meta property="og:description" content="25 道题，16 种人格，10 个维度——算出最适合你的三种人。">
+<meta property="og:type" content="website">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{font-family:'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;background:#F2E6EC;min-height:100vh;color:#2C2029;-webkit-font-smoothing:antialiased}
+body::before{content:'';position:fixed;inset:0;z-index:-1;
+  background:radial-gradient(1100px 620px at 50% -12%,#FFF9FB 0%,rgba(255,249,251,0) 62%),
+  linear-gradient(180deg,#FCF5F8 0%,#F3E6EC 58%,#EDDFE6 100%)}
+
+.page{display:none;min-height:100vh;padding:20px 16px 56px}
+.page.active{display:flex;flex-direction:column;align-items:center;animation:fadeUp .38s cubic-bezier(.22,.9,.3,1)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pwShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@keyframes pulseIn{0%{transform:scale(.86);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes pwShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+
+.wrap{width:100%;max-width:524px}
+.wide-wrap{width:100%;max-width:684px}
+
+.icon-box{width:74px;height:74px;border-radius:22px;background:linear-gradient(140deg,#B86A8C,#8E4A6B);display:flex;align-items:center;justify-content:center;font-size:34px;margin:26px auto 16px;box-shadow:0 10px 30px rgba(142,74,107,.32)}
+.hero-title{font-size:25px;font-weight:800;color:#2C2029;text-align:center;margin-bottom:8px;line-height:1.34;letter-spacing:.3px}
+.hero-sub{font-size:11px;color:#B0809B;letter-spacing:3.4px;font-weight:700;text-align:center;margin-bottom:20px}
+.hero-lead{font-size:13px;color:#6E5663;text-align:center;line-height:1.9;margin:-6px 4px 18px}
+
+.card{background:rgba(255,255,255,.88);border-radius:20px;padding:20px 18px;margin-bottom:14px;box-shadow:0 6px 24px rgba(142,74,107,.08);border:1px solid rgba(255,255,255,.7)}
+.card-h{font-size:15px;font-weight:800;color:#8E4A6B;margin-bottom:12px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.hint{font-size:11px;font-weight:500;color:#B49EAA;margin-left:auto}
+.card-title{font-size:15px;font-weight:800;color:#8E4A6B;margin-bottom:10px}
+
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.stat-card{background:rgba(255,255,255,.86);border-radius:18px;padding:14px 10px;display:flex;flex-direction:column;align-items:center;gap:3px;box-shadow:0 3px 16px rgba(142,74,107,.08)}
+.stat-icon{font-size:21px}
+.stat-num{font-size:16px;font-weight:800;color:#8E4A6B}
+.stat-desc{font-size:11px;color:#8C7480}
+
+.info-box{background:rgba(255,255,255,.72);border-radius:16px;padding:14px 16px;margin-bottom:16px;border-left:3px solid #A85C7E}
+.info-box-title{font-size:13px;font-weight:800;color:#8E4A6B;margin-bottom:6px}
+.info-box-text{font-size:12.5px;color:#4B3A44;line-height:1.8}
+.info-box-text strong{color:#8E4A6B;font-weight:700}
+
+.decl-text{font-size:12.5px;color:#4B3A44;line-height:1.85;margin-bottom:12px}
+.decl-text strong{color:#8E4A6B}
+
+.gain-list{display:flex;flex-direction:column;gap:9px}
+.gain-item{display:flex;gap:10px;align-items:flex-start;background:rgba(168,92,126,.055);border-radius:12px;padding:10px 12px}
+.gain-i{flex-shrink:0;width:20px;height:20px;border-radius:50%;background:linear-gradient(140deg,#B86A8C,#8E4A6B);color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.gain-item b{display:block;font-size:13px;color:#2C2029;margin-bottom:2px;font-weight:700}
+.gain-item span{font-size:12px;color:#6E5663;line-height:1.65}
+
+.dim-list{display:flex;flex-direction:column;gap:7px}
+.dim-item{display:flex;align-items:flex-start;gap:9px;padding:8px 10px;background:rgba(168,92,126,.05);border-radius:11px}
+.dim-item-icon{font-size:16px;flex-shrink:0;margin-top:1px}
+.dim-item-name{font-size:12.5px;font-weight:700;color:#8E4A6B}
+.dim-item-desc{font-size:11.5px;color:#6E5663}
+
+.group-card{background:rgba(255,255,255,.86);border-radius:18px;padding:16px 16px 6px;margin-bottom:12px;box-shadow:0 4px 18px rgba(142,74,107,.07)}
+.group-top{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.group-icon{font-size:17px}
+.group-name{font-size:13.5px;font-weight:800;color:#2C2029}
+.group-note{font-size:11px;color:#B49EAA;margin-left:auto}
+.type-tag-row{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}
+.type-tag{padding:6px 13px;background:#F8EFF3;border-radius:20px;font-size:12.5px;color:#7C3A5A;border:1px solid rgba(168,92,126,.12)}
+
+.btn-primary{width:100%;padding:16px;border-radius:16px;border:none;background:linear-gradient(135deg,#B25E82,#83445F);color:#fff;font-size:17px;font-weight:800;cursor:pointer;box-shadow:0 10px 26px rgba(142,74,107,.34);letter-spacing:1.5px;font-family:inherit;transition:transform .16s,box-shadow .16s}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 13px 32px rgba(142,74,107,.42)}
+.btn-primary:active{transform:translateY(0)}
+.btn-secondary{width:100%;padding:15px;border-radius:16px;border:2px solid #E6D3DC;background:rgba(255,255,255,.9);cursor:pointer;font-size:15px;font-weight:700;color:#7C3A5A;font-family:inherit;transition:background .16s;margin-bottom:10px}
+.btn-secondary:hover{background:#F8EFF3}
+
+.footer{text-align:center;padding:16px 0 10px;width:100%}
+.footer a{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;color:#8E4A6B;text-decoration:none;font-weight:700;letter-spacing:.3px;border-bottom:1px solid rgba(168,92,126,.38);padding-bottom:2px;transition:color .15s,border-color .15s}
+.footer a:hover{color:#7C3A5A;border-bottom-color:#7C3A5A}
+.footer span{font-size:11.5px;color:#B49EAA;letter-spacing:.4px}
+
+/* ── 口令页 ── */
+.pw-card{background:rgba(255,255,255,.9);border-radius:22px;padding:24px 20px;margin-bottom:16px;box-shadow:0 6px 26px rgba(142,74,107,.1);text-align:center;border:1px solid rgba(255,255,255,.7)}
+.pw-label{font-size:14px;font-weight:800;color:#8E4A6B;margin-bottom:14px}
+.pw-input{width:100%;text-align:center;font-size:26px;letter-spacing:10px;text-indent:10px;font-weight:800;padding:13px;border-radius:14px;outline:none;color:#8E4A6B;font-family:inherit;border:2px solid #EBDCE3;background:#fff;transition:border .2s,box-shadow .2s}
+.pw-input::placeholder{color:#D9C8D1;letter-spacing:6px;text-indent:6px;font-weight:600}
+.pw-input:focus{border-color:#B25E82;box-shadow:0 0 0 3px rgba(178,94,130,.14)}
+.pw-err{color:#D9483B;font-size:12.5px;margin-top:9px;display:none;font-weight:600}
+.pw-hint{font-size:11.5px;color:#B49EAA;margin-top:10px;line-height:1.6}
+.pw-break{height:8px}
+
+.q-header{background:rgba(255,255,255,.85);border-radius:18px;padding:15px 18px;margin-bottom:16px;box-shadow:0 3px 16px rgba(142,74,107,.08);width:100%;max-width:600px}
+.q-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;gap:8px}
+.q-cat{font-size:12.5px;font-weight:800;color:#8E4A6B}
+.q-count{font-size:12px;color:#A08895}
+.q-pct{font-size:12.5px;font-weight:800;color:#A85C7E}
+.progress-track{height:7px;background:#EBDCE3;border-radius:99px;overflow:hidden}
+.progress-bar{height:100%;background:linear-gradient(90deg,#C1799A,#8E4A6B);border-radius:99px;transition:width .38s ease}
+
+.q-body{background:rgba(255,255,255,.94);border-radius:22px;padding:26px 20px;margin-bottom:16px;box-shadow:0 6px 26px rgba(142,74,107,.1);width:100%;max-width:600px;transition:opacity .18s}
+.q-text{font-size:19px;font-weight:800;color:#2C2029;margin-bottom:20px;line-height:1.46}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{padding:15px 17px;border-radius:15px;border:2px solid #EFE2E8;background:#FCF7F9;cursor:pointer;text-align:left;font-size:14.5px;color:#4B3A44;display:flex;align-items:center;gap:11px;transition:all .14s;font-family:inherit;width:100%;line-height:1.5}
+.opt:hover{border-color:#B86A8C;background:rgba(168,92,126,.06);transform:translateX(3px)}
+.opt.selected{border-color:#A85C7E;background:rgba(168,92,126,.1);color:#8E4A6B;font-weight:600}
+.opt-radio{font-size:16px;color:#C1799A;flex-shrink:0;width:18px}
+.q-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;max-width:600px}
+.nav-btn{padding:12px 22px;border-radius:14px;border:2px solid #E6D3DC;background:rgba(255,255,255,.86);cursor:pointer;font-size:14px;color:#A08895;font-family:inherit;transition:opacity .2s}
+.auto-hint{font-size:12px;color:#B49EAA;flex:1;text-align:center;transition:opacity .3s}
+
+/* ── 结果页 ── */
+.top-card{background:rgba(255,255,255,.96);border-radius:26px;padding:28px 22px 24px;text-align:center;margin-bottom:14px;box-shadow:0 10px 34px rgba(142,74,107,.13);width:100%}
+.top-sub{font-size:12px;color:#A85C7E;font-weight:700;margin-bottom:14px;letter-spacing:1.2px}
+.top-emoji{font-size:44px;line-height:1;margin-bottom:10px;animation:pulseIn .5s ease}
+.match-pct{font-size:60px;font-weight:900;background:linear-gradient(135deg,#C1799A,#7C3A5A);-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1;letter-spacing:-1px}
+.type-name{font-size:25px;font-weight:900;color:#2C2029;margin:10px 0 4px;letter-spacing:1px}
+.type-code{font-size:12px;color:#A08895;margin-bottom:12px;letter-spacing:.3px}
+.top-intro{font-size:13px;color:#5A4651;line-height:1.9;text-align:center;margin:2px 6px 14px}
+.tag-row{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-bottom:8px}
+.tag-chip{background:rgba(168,92,126,.1);color:#8E4A6B;border-radius:20px;padding:4px 13px;font-size:12px;font-weight:700;border:1px solid rgba(168,92,126,.16)}
+.kw-chip{background:rgba(200,150,175,.14);color:#A85C7E;border-radius:20px;padding:4px 13px;font-size:11.5px;border:1px solid rgba(168,92,126,.12)}
+.persona-line{display:inline-block;font-size:11.5px;font-weight:700;color:#8E4A6B;background:rgba(168,92,126,.07);border:1px dashed rgba(168,92,126,.32);border-radius:20px;padding:5px 13px;margin:6px 0 14px}
+
+.match-reason{background:linear-gradient(140deg,rgba(248,239,243,.9),rgba(252,246,249,.75));border-radius:16px;padding:16px 16px 12px;text-align:left;border:1px solid rgba(168,92,126,.1)}
+.reason-title{font-size:13.5px;font-weight:800;color:#8E4A6B;display:block;margin-bottom:9px}
+.reason-text{font-size:12.5px;color:#4B3A44;line-height:1.85;margin:0}
+.reason-item{display:flex;gap:8px;align-items:flex-start;text-align:left;font-size:12.5px;color:#4B3A44;line-height:1.78;padding:10px 12px;border-radius:11px;margin-bottom:7px;background:rgba(168,92,126,.055);border-left:3px solid rgba(168,92,126,.4)}
+.reason-item.adapt{background:rgba(193,132,60,.09);border-left-color:#C1843C}
+.reason-item .ri-i{flex-shrink:0;font-size:13px;line-height:1.6;color:#C1799A}
+.reason-item.adapt .ri-i{color:#C1843C}
+.reason-item b{color:#8E4A6B;font-weight:700}
+.reason-item.adapt b{color:#A86A20}
+.reason-sum{font-weight:600;color:#5A4651;margin-top:6px}
+.match-note{font-size:10.5px;color:#B49EAA;margin-top:13px;line-height:1.6}
+
+.self-grid,.cmp-grid{display:flex;flex-direction:column;gap:11px}
+.self-row{display:flex;align-items:center;gap:9px}
+.self-label{font-size:11.5px;color:#7C6370;width:56px;flex-shrink:0;font-weight:700}
+.self-track{flex:1;height:7px;background:#F2E8ED;border-radius:99px;overflow:hidden}
+.self-bar{height:100%;background:linear-gradient(90deg,#C1799A,#8E4A6B);border-radius:99px;transition:width .7s cubic-bezier(.22,.9,.3,1)}
+.self-trait{font-size:10.5px;font-weight:700;color:#A85C7E;width:60px;text-align:right;flex-shrink:0}
+.trait-chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 10px}
+.trait-chip{background:linear-gradient(135deg,rgba(193,121,154,.16),rgba(142,74,107,.1));color:#7C3A5A;border-radius:20px;padding:5px 12px;font-size:11.5px;font-weight:700;border:1px solid rgba(168,92,126,.16)}
+.insight{font-size:12.5px;color:#4B3A44;line-height:1.85;padding:11px 13px;background:rgba(168,92,126,.055);border-radius:12px}
+.insight b{color:#8E4A6B}
+
+.dc-row{display:flex;align-items:center;gap:9px}
+.dc-label{font-size:11.5px;color:#7C6370;width:52px;flex-shrink:0;font-weight:700}
+.dc-pair{flex:1;display:flex;flex-direction:column;gap:4px;min-width:0}
+.dc-line{display:flex;align-items:center;gap:6px}
+.dc-who{font-size:10px;color:#B49EAA;width:26px;flex-shrink:0}
+.dc-track{flex:1;height:6px;background:#F4EAEF;border-radius:99px;overflow:hidden}
+.dc-bar{border-radius:99px;height:100%}
+.dc-bar.me{background:linear-gradient(90deg,#C1799A,#8E4A6B)}
+.dc-bar.tp{background:rgba(168,92,126,.3)}
+.dc-num{font-size:10px;color:#A08895;width:22px;text-align:right;flex-shrink:0}
+.dc-fit{font-size:10.5px;font-weight:800;width:52px;text-align:right;flex-shrink:0}
+.dc-fit.good{color:#8E4A6B}
+.dc-fit.mid{color:#B49EAA}
+.dc-fit.bad{color:#C1843C}
+
+.adv-list{display:flex;flex-direction:column;gap:9px}
+.adv-item{display:flex;gap:10px;align-items:flex-start;background:rgba(168,92,126,.055);border-radius:12px;padding:11px 13px;font-size:12.5px;color:#4B3A44;line-height:1.78}
+.adv-item .adv-i{flex-shrink:0;width:19px;height:19px;border-radius:50%;background:linear-gradient(140deg,#C1799A,#8E4A6B);color:#fff;font-size:10.5px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.risk-item{display:flex;gap:10px;align-items:flex-start;background:rgba(193,132,60,.09);border-radius:12px;padding:11px 13px;font-size:12.5px;color:#5A4634;line-height:1.78;margin-bottom:8px}
+.risk-item .rk-i{flex-shrink:0;font-size:12px;margin-top:1px}
+
+.other-card{border:1px solid #EFE2E8;border-radius:16px;padding:15px 14px;background:#FDF9FB;margin-bottom:11px}
+.other-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:9px}
+.other-name-row{display:flex;gap:9px;align-items:center;min-width:0}
+.other-emoji{font-size:24px;flex-shrink:0}
+.other-name{font-size:16px;font-weight:800;color:#2C2029;line-height:1.2}
+.other-code{font-size:10.5px;color:#B49EAA;margin-top:3px}
+.other-score{font-size:20px;font-weight:900;color:#A85C7E;flex-shrink:0;text-align:right;line-height:1.1}
+.other-rank{display:block;font-size:9.5px;font-weight:600;color:#B49EAA;margin-top:2px}
+.other-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:9px}
+.tag-chip-sm{background:rgba(168,92,126,.09);color:#8E4A6B;border-radius:20px;padding:3px 10px;font-size:10.5px;font-weight:700}
+.other-kv{font-size:12px;color:#4B3A44;line-height:1.75;margin-bottom:6px;padding-left:0}
+.other-kv b{color:#8E4A6B;font-weight:700;margin-right:4px}
+.other-kv.adapt b{color:#A86A20}
+.other-line{font-size:12px;color:#7C3A5A;background:rgba(168,92,126,.07);border-radius:10px;padding:8px 11px;line-height:1.7;margin-top:9px}
+
+.tie-notice{width:100%;background:rgba(255,255,255,.86);border-radius:16px;padding:13px 15px;margin-bottom:14px;box-shadow:0 4px 16px rgba(142,74,107,.07);font-size:12.5px;color:#4B3A44;line-height:1.78;text-align:left;border-left:3px solid #C1799A}
+.tie-notice b{color:#8E4A6B}
+
+.disclaim{font-size:11px;color:#A08895;line-height:1.75;text-align:center;padding:2px 8px 6px;width:100%}
+/* ── 一键复制 ── */
+.copy-bar{background:linear-gradient(140deg,rgba(178,94,130,.08),rgba(178,94,130,.03));border:1px solid rgba(168,92,126,.18);border-radius:18px;padding:16px 16px 14px;margin-bottom:14px;text-align:center}
+.copy-tip{font-size:12px;color:#8E6A7C;line-height:1.7;margin-bottom:11px}
+.copy-tip b{color:#8E4A6B}
+.btn-copy{width:100%;padding:14px;border-radius:14px;border:none;background:linear-gradient(135deg,#B25E82,#83445F);color:#fff;font-size:15.5px;font-weight:800;cursor:pointer;font-family:inherit;letter-spacing:1px;box-shadow:0 8px 22px rgba(142,74,107,.28);transition:transform .15s,box-shadow .15s}
+.btn-copy:hover{transform:translateY(-1px);box-shadow:0 10px 26px rgba(142,74,107,.36)}
+.btn-copy:active{transform:translateY(0)}
+.btn-copy.done{background:linear-gradient(135deg,#8FA97E,#6E8A5C);box-shadow:0 8px 22px rgba(110,138,92,.28)}
+
+.toast{position:fixed;left:50%;bottom:44px;transform:translate(-50%,16px);background:rgba(44,32,41,.93);color:#fff;font-size:13px;padding:11px 18px;border-radius:14px;opacity:0;pointer-events:none;transition:opacity .24s,transform .24s;z-index:120;max-width:82%;text-align:center;line-height:1.55;box-shadow:0 10px 28px rgba(0,0,0,.22)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+.copy-modal{position:fixed;inset:0;background:rgba(35,25,30,.55);display:none;align-items:center;justify-content:center;padding:20px;z-index:130}
+.copy-modal.show{display:flex}
+.copy-box{background:#fff;border-radius:20px;padding:18px;width:100%;max-width:460px;height:min(86vh,600px);max-height:86vh;display:flex;flex-direction:column;gap:10px}
+.copy-title{font-size:13.5px;font-weight:800;color:#8E4A6B;text-align:center;line-height:1.6}
+.copy-area{width:100%;flex:1;min-height:0;border:1px solid #EBDCE3;border-radius:12px;padding:12px 14px;font-size:12.5px;line-height:1.85;color:#4B3A44;font-family:inherit;resize:none;background:#FCF7F9}
+
+@media(max-width:400px){
+  .match-pct{font-size:52px}
+  .type-name{font-size:22px}
+  .self-trait{width:52px;font-size:10px}
+  .q-text{font-size:17.5px}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ 首页 ============ -->
+<div class="page active" id="page-intro">
+  <div class="wrap">
+    <div class="icon-box">💞</div>
+    <h1 class="hero-title">你的另一半<br>应该是哪种人？</h1>
+    <p class="hero-sub">RELATIONSHIP TYPE MATCH</p>
+    <p class="hero-lead">不是测「你会遇到谁」，<br>而是先看清「你是什么样的人，谁能接住你」。</p>
+
+    <div class="stats-grid">
+      <div class="stat-card"><span class="stat-icon">📝</span><span class="stat-num">25 道</span><span class="stat-desc">性格与生活选择题</span></div>
+      <div class="stat-card"><span class="stat-icon">⏱️</span><span class="stat-num">约 3 分钟</span><span class="stat-desc">点选即入下一题</span></div>
+      <div class="stat-card"><span class="stat-icon">👥</span><span class="stat-num">16 种人格</span><span class="stat-desc">伴侣类型全谱系</span></div>
+      <div class="stat-card"><span class="stat-icon">🧩</span><span class="stat-num">10 个维度</span><span class="stat-desc">情绪 · 亲密 · 秩序</span></div>
+    </div>
+
+    <div class="card">
+      <p class="card-title">🎁 测完你会得到什么</p>
+      <div class="gain-list">
+        <div class="gain-item"><span class="gain-i">1</span><div><b>你的性格画像</b><span>10 个维度上的真实刻度，以及你在关系里最不能妥协的两块</span></div></div>
+        <div class="gain-item"><span class="gain-i">2</span><div><b>最适合你的三种人</b><span>按匹配度排序，第一种给到 3 个契合点、需要磨合的地方和相处建议</span></div></div>
+        <div class="gain-item"><span class="gain-i">3</span><div><b>怎么跟他相处</b><span>每种类型都有三条具体建议和两个雷区，不是空话</span></div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <p class="card-title">📋 怎么测</p>
+      <p class="decl-text">25 道题，全部关于<strong>你自己的性格、爱好和相处习惯</strong>——没有对错，也不用想「他会喜欢什么答案」。<strong>跟着第一直觉选</strong>，选完自动进入下一题，想改可以点「上一题」。全程约 3 分钟。</p>
+      <div class="dim-list">
+        <div class="dim-item"><span class="dim-item-icon">🔋</span><div><span class="dim-item-name">社交能量</span><span class="dim-item-desc"> — 人群里充电，还是独处回血</span></div></div>
+        <div class="dim-item"><span class="dim-item-icon">🌊</span><div><span class="dim-item-name">情绪稳定</span><span class="dim-item-desc"> — 你的情绪起伏有多大、恢复有多快</span></div></div>
+        <div class="dim-item"><span class="dim-item-icon">🤍</span><div><span class="dim-item-name">亲密距离</span><span class="dim-item-desc"> — 你需要多高频的靠近，又要多少个人空间</span></div></div>
+        <div class="dim-item"><span class="dim-item-icon">🧠</span><div><span class="dim-item-name">决策方式</span><span class="dim-item-desc"> — 理性规划，还是跟着直觉走</span></div></div>
+        <div class="dim-item"><span class="dim-item-icon">🗂️</span><div><span class="dim-item-name">生活秩序</span><span class="dim-item-desc"> — 你喜欢一切有位置，还是随性就好</span></div></div>
+        <div class="dim-item"><span class="dim-item-icon">💬</span><div><span class="dim-item-name">表达风格</span><span class="dim-item-desc"> — 有话直说，还是留三分余地</span></div></div>
+        <div class="dim-item"><span class="dim-item-icon">🎨</span><div><span class="dim-item-name">探索欲</span><span class="dim-item-desc"> — 爱尝鲜的人，还是恋旧的人</span></div></div>
+        <div class="dim-item"><span class="dim-item-icon">🎯</span><div><span class="dim-item-name">事业驱动</span><span class="dim-item-desc"> — 你想要往上冲，还是想把日子过好</span></div></div>
+        <div class="dim-item"><span class="dim-item-icon">⚡</span><div><span class="dim-item-name">冲突模式</span><span class="dim-item-desc"> — 吵架要当场说清，还是先冷静再说</span></div></div>
+        <div class="dim-item"><span class="dim-item-icon">🤲</span><div><span class="dim-item-name">付出取向</span><span class="dim-item-desc"> — 你更习惯照顾人，还是被照顾</span></div></div>
+      </div>
+    </div>
+
+    <p class="card-title" style="margin:6px 2px 10px;color:#8E4A6B;font-size:13.5px">🌈 你可能匹配到这类人</p>
+
+    <div class="group-card">
+      <div class="group-top"><span class="group-icon">🪨</span><span class="group-name">稳定系 · 日子派</span><span class="group-note">安全感优先</span></div>
+      <div class="type-tag-row">
+        <span class="type-tag">稳锚型</span><span class="type-tag">生活家型</span><span class="type-tag">筑巢型</span><span class="type-tag">匠人型</span>
+      </div>
+    </div>
+    <div class="group-card">
+      <div class="group-top"><span class="group-icon">🕯️</span><span class="group-name">治愈系 · 情绪派</span><span class="group-note">被接住的感觉</span></div>
+      <div class="type-tag-row">
+        <span class="type-tag">暖炉型</span><span class="type-tag">治愈型</span><span class="type-tag">潮汐型</span>
+      </div>
+    </div>
+    <div class="group-card">
+      <div class="group-top"><span class="group-icon">🧠</span><span class="group-name">理性系 · 搭档派</span><span class="group-note">势均力敌</span></div>
+      <div class="type-tag-row">
+        <span class="type-tag">智性型</span><span class="type-tag">锋芒型</span><span class="type-tag">同行型</span>
+      </div>
+    </div>
+    <div class="group-card">
+      <div class="group-top"><span class="group-icon">🌪️</span><span class="group-name">自由系 · 边界派</span><span class="group-note">不打扰的亲密</span></div>
+      <div class="type-tag-row">
+        <span class="type-tag">野风型</span><span class="type-tag">静湖型</span><span class="type-tag">深水型</span>
+      </div>
+    </div>
+    <div class="group-card">
+      <div class="group-top"><span class="group-icon">🔥</span><span class="group-name">热烈系 · 高浓度</span><span class="group-note">爱要说出来</span></div>
+      <div class="type-tag-row">
+        <span class="type-tag">星火型</span><span class="type-tag">玩伴型</span><span class="type-tag">反转型</span>
+      </div>
+    </div>
+
+    <p class="disclaim" style="text-align:left;margin:2px 2px 16px;font-size:11.5px;color:#8C7480">以上只是类型全谱的一部分。结果会从 16 种类型里为你算排名，并解释「为什么是他」。</p>
+
+    <button class="btn-primary" onclick="startQuiz()">▶ 开始测试（约 3 分钟）</button>
+    <p class="disclaim">本测试参考大五人格、依恋理论与「爱的五种语言」框架自建维度，<br>用于自我探索，不构成心理诊断。</p>
+    <div class="footer"><a href="https://xhslink.cn/o/4KKCkX5q4xV" target="_blank" rel="noopener">📕 小红书：千千遇你</a></div>
+  </div>
+</div>
+
+<!-- ============ 口令页 ============ -->
+<div class="page" id="page-pwd">
+  <div class="wrap">
+    <div class="icon-box">🔒</div>
+    <h1 class="hero-title">输入口令<br>开始这次测试</h1>
+    <p class="hero-sub">ACCESS CODE</p>
+    <div class="pw-card">
+      <p class="pw-label">🔑 请输入 4 位数字口令</p>
+      <input type="tel" inputmode="numeric" pattern="[0-9]*" maxlength="4" id="pw-input" class="pw-input" placeholder="••••" autocomplete="off">
+      <p class="pw-err" id="pw-err">口令不对，再试一次</p>
+      <p class="pw-hint">输入满 4 位自动进入，答案只存在你的手机上</p>
+    </div>
+    <button class="btn-primary" onclick="checkPwd()">进入测试</button>
+    <div class="pw-break"></div>
+    <button class="btn-secondary" onclick="showPage('page-intro')">‹ 返回首页</button>
+    <div class="footer"><a href="https://xhslink.cn/o/4KKCkX5q4xV" target="_blank" rel="noopener">📕 小红书：千千遇你</a></div>
+  </div>
+</div>
+
+<!-- ============ 答题页 ============ -->
+<div class="page" id="page-quiz">
+  <div class="q-header">
+    <div class="q-meta">
+      <span class="q-cat" id="q-cat">🔋 社交与充电</span>
+      <span class="q-count" id="q-count">1 / 25</span>
+      <span class="q-pct" id="q-pct">4%</span>
+    </div>
+    <div class="progress-track"><div class="progress-bar" id="progress-bar" style="width:4%"></div></div>
+  </div>
+  <div class="q-body" id="q-body">
+    <h2 class="q-text" id="q-text"></h2>
+    <div class="opts" id="opts"></div>
+  </div>
+  <div class="q-nav">
+    <button class="nav-btn" id="prev-btn" onclick="prevQ()">‹ 上一题</button>
+    <div class="auto-hint" id="auto-hint">← 点选项自动跳转</div>
+  </div>
+  <p class="disclaim">跟随第一直觉，不要替「理想伴侣」作答</p>
+  <div class="footer"><a href="https://xhslink.cn/o/4KKCkX5q4xV" target="_blank" rel="noopener">📕 小红书：千千遇你</a></div>
+</div>
+
+<!-- ============ 结果页 ============ -->
+<div class="page" id="page-result">
+  <div class="wide-wrap">
+
+    <div class="top-card">
+      <p class="top-sub">与你最契合的第一种人</p>
+      <div class="top-emoji" id="r-emoji">🪨</div>
+      <div class="match-pct" id="r-pct">93%</div>
+      <h2 class="type-name" id="r-name">稳锚型</h2>
+      <p class="type-code" id="r-code">A-01 · 情绪的风浪他兜得住</p>
+      <p class="top-intro" id="r-intro"></p>
+      <div class="tag-row" id="r-tags"></div>
+      <div class="tag-row" id="r-kws"></div>
+      <div class="persona-line" id="r-persona"></div>
+      <div class="match-reason">
+        <span class="reason-title">♡ 为什么是他</span>
+        <p class="reason-text" id="r-lead"></p>
+        <div id="r-fits"></div>
+        <div id="r-adapts"></div>
+        <p class="reason-text reason-sum" id="r-sum"></p>
+      </div>
+      <p class="match-note">匹配度按 10 个维度加权计算，你在意的维度权重更高；分数越高代表磨合成本越低</p>
+    </div>
+
+    <div class="card">
+      <p class="card-h">🪞 你的性格画像<span class="hint">越靠右越明显</span></p>
+      <div class="self-grid" id="self-grid"></div>
+      <div class="trait-chips" id="trait-chips"></div>
+      <p class="insight" id="self-insight"></p>
+    </div>
+
+    <div class="tie-notice" id="tie-notice"></div>
+
+    <div class="card">
+      <p class="card-h">📊 你 vs 他<span class="hint">深色＝你 · 浅色＝他</span></p>
+      <div class="cmp-grid" id="cmp-grid"></div>
+    </div>
+
+    <div class="card">
+      <p class="card-h">🧭 和他相处的三条建议</p>
+      <div class="adv-list" id="adv-list"></div>
+      <p class="card-h" style="margin:16px 0 10px">⚠️ 需要提前想清楚的雷区</p>
+      <div id="risk-list"></div>
+    </div>
+
+    <div class="card">
+      <p class="card-h">👥 另外两种同样适合你的人<span class="hint">按匹配度排序</span></p>
+      <div id="others"></div>
+    </div>
+
+    <div class="copy-bar">
+      <p class="copy-tip">复制出来是<b>纯文本</b>，可直接发小红书、发给朋友或存备忘录</p>
+      <button class="btn-copy" id="copy-btn" onclick="copyResult()">📋 一键复制我的结果</button>
+    </div>
+
+    <button class="btn-secondary" onclick="resetQuiz()">🔄 重新测一次</button>
+    <p class="disclaim">匹配度反映的是「性格与相处方式的兼容度」，不是关系成败的预言。<br>真正决定一段关系的是：你们愿不愿意为彼此调整。</p>
+    <div class="footer"><a href="https://xhslink.cn/o/4KKCkX5q4xV" target="_blank" rel="noopener">📕 小红书：千千遇你</a></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<div class="copy-modal" id="copy-modal">
+  <div class="copy-box">
+    <p class="copy-title">长按下面的文字 → 全选 → 复制</p>
+    <textarea class="copy-area" id="copy-area" readonly></textarea>
+    <button class="btn-secondary" style="margin:0" onclick="closeCopyModal()">关闭</button>
+  </div>
+</div>
+
+<script>
+/* ══════════════════════════════════════════
+   10 个维度：social 社交能量 / calm 情绪稳定 / close 亲密距离
+   logic 决策方式 / order 生活秩序 / direct 表达风格
+   explore 探索欲 / ambition 事业驱动 / conflict 冲突模式 / nurture 付出取向
+   0-100，50 为中间值
+══════════════════════════════════════════ */
+
+const TYPES=[
+{id:'ANCHOR',name:'稳锚型',emoji:'🪨',code:'A-01 · 情绪的风浪他兜得住',
+ tags:['稳定型','行动照顾','长期主义'],kw:['情绪稳定','说到做到','抗压'],
+ p:{social:45,calm:94,close:68,logic:70,order:62,direct:52,explore:58,ambition:66,conflict:55,nurture:86},
+ desc:'他不是最会讲情话的人，但他是那种你半夜胃疼、他会立刻穿鞋下楼买药的人。情绪稳定是他最大的资本：你崩溃的时候他不慌，你焦虑的时候他不跟着乱，他把水递过来，说「先睡一觉，明天我们一起想办法」。他习惯用解决问题来表达爱，而不是用语言。他不擅长制造惊喜，但会把你随口说过的话记很久。缺点是有时候太稳了，稳到你想闹一闹，他还在那儿跟你讲道理。',
+ advice:['别用情绪试探他，他吃软不吃硬，直接把需求说出来，他执行得很快。','他的爱藏在细节里——记住你吃药的时间、记住你不吃香菜，请把这些当成情话。','想要浪漫要主动提，他不反对，只是自己不太会想到。'],
+ risk:['他讲道理的时候不是不在乎，是不知道怎么处理情绪，别把它读成冷漠。','长期压着不说的委屈，他可能一次性爆发，留意他「突然沉默」的那几天。'],
+ line:'情绪的风浪他兜得住，日子交给他会很稳。'},
+{id:'WARMTH',name:'暖炉型',emoji:'🍲',code:'B-02 · 把你当小孩一样疼',
+ tags:['照顾型','高浓度陪伴','家庭感'],kw:['温柔','琐碎的爱','黏人'],
+ p:{social:70,calm:76,close:92,logic:38,order:55,direct:36,explore:48,ambition:40,conflict:32,nurture:96},
+ desc:'他是那种会把你的生活照顾到「过分」的人：记得你的生理期、知道你咖啡要几勺糖、出门前替你检查有没有带伞。他表达爱的方式非常具体，全在吃穿住行的琐碎里。他需要高频的联系和确认，一条没回的消息他能想很多。和他在一起，你会被照顾得很好，但也要接受他的「黏」——他不是想控制你，只是离你远一点就没安全感。',
+ advice:['主动报备行程不是被管，是他安全感的来源，成本很低、回报很高。','他照顾你的时候，认真说一句「谢谢，我很需要」，他会记很久。','偶尔反过来照顾他一次，他会开心到手足无措。'],
+ risk:['他的付出如果长期没被回应，会变成委屈和抱怨，别把他的好当理所当然。','他容易把「你没回消息」放大成「你不爱我」，需要提前约定沟通规则。'],
+ line:'被照顾到细节里的爱，前提是你能接住他的黏。'},
+{id:'WIND',name:'野风型',emoji:'🌪️',code:'C-03 · 爱他，就要给他一整个天空',
+ tags:['自由型','探索型','边界清晰'],kw:['说走就走','不控制','好奇心'],
+ p:{social:55,calm:68,close:25,logic:50,order:30,direct:78,explore:92,ambition:65,conflict:62,nurture:30},
+ desc:'他身上有一种很难被驯服的东西。他可能突然订一张机票，可能换一份完全不相干的工作，可能凌晨三点拉你去看海。他爱你，但他不会为了你放弃自己的世界——在他看来，一个被削掉棱角的人是不值得爱的。他直白、坦荡，讨厌试探和套路，你问他什么他都直接回答。和他在一起不会无聊，但你要接受：他需要空间，而且不会因为你焦虑就改变。',
+ advice:['别查手机、别追问「你到底爱不爱我」，他讨厌被审视，越松反而越靠近。','和他一起做点新鲜事，比陪他坐着更让他心动。','把「我需要你」换成「我想和你一起去」，效果完全不同。'],
+ risk:['他说「我需要空间」是真话，不是冷暴力，但你要确认自己真的受得了。','他不擅长处理情绪，吵架时可能直接走开，需要事后约定「多久必须回来谈」。'],
+ line:'自由是他的底线，也是他最有魅力的地方。'},
+{id:'MIND',name:'智性型',emoji:'🧠',code:'D-04 · 能跟你聊到凌晨三点的人',
+ tags:['理性型','智性恋','克制'],kw:['逻辑清晰','有主见','边界感'],
+ p:{social:30,calm:82,close:32,logic:96,order:72,direct:66,explore:78,ambition:72,conflict:45,nurture:30},
+ desc:'他是那种能和你从一部电影聊到社会结构、再聊到凌晨三点的人。他尊重你的判断力，也希望你尊重他的。他不太会说甜言蜜语，但他说「我考虑过了，我们可以这样」的时候，是真的把你放进了未来。他有一点点疏离，不是不爱，只是他的情感表达更偏「思考」而不是「涌动」。跟他在一起，你会被当成一个平等的人，而不是一个需要被哄的小孩。',
+ advice:['跟他讨论比跟他撒娇更有效，他享受「被理解」，而不是「被需要」。','他的沉默多数是在思考，不是在冷战，给他半天时间，他自己会开口。','别在他讲逻辑的时候要情绪，先接住他的观点，再提出你的感受。'],
+ risk:['他可能会用「你想多了」结束对话，这句很伤人，得明确告诉他。','他的克制容易被误读为不在乎，需要他刻意练习「说出来」。'],
+ line:'他不哄人，但他会认真跟你过一生。'},
+{id:'PLAY',name:'玩伴型',emoji:'🎈',code:'E-05 · 人生苦短，先笑一场',
+ tags:['活力型','社交型','情绪价值'],kw:['幽默','会玩','不扫兴'],
+ p:{social:92,calm:80,close:58,logic:38,order:35,direct:82,explore:88,ambition:50,conflict:45,nurture:55},
+ desc:'他是那种能把排队两小时变成一场即兴表演的人。他的情绪价值极高，跟他在一起你很少觉得闷——他会接梗、会自嘲、会在你低落时用一句烂笑话把你逗笑。他的社交半径很大，朋友很多，聚会里永远是他在张罗。他不太擅长处理沉重的部分：深度对话、长期规划、严肃冲突，这些会让他有点想逃。但如果你要的是「日子别那么苦」，他是最好的人选。',
+ advice:['给他正反馈，他靠「让你开心」获得能量，夸他比管他有用。','严肃话题挑安静的时刻说，别在聚会散场后直接拉他「我们谈谈」。','他需要和朋友玩的时间，那不是不爱你，是他的充电方式。'],
+ risk:['他容易用玩笑回避问题，重要的事你需要明确说「这件事我很认真」。','他的热情有周期，平淡期不代表不爱，别急着下结论。'],
+ line:'跟他在一起，苦日子会变甜一点。'},
+{id:'DEEP',name:'深水型',emoji:'🌊',code:'F-06 · 话不多，但都记得',
+ tags:['内敛型','敏感细腻','深情'],kw:['慢热','记得住','话少'],
+ p:{social:18,calm:52,close:78,logic:58,order:55,direct:25,explore:45,ambition:48,conflict:28,nurture:72},
+ desc:'他话不多，第一次见面甚至有点冷。但你说的每句话他都记得：你随口提过的一家店，三个月后他会带你去。他的爱是「深海式」的，表面平静，底下暗流涌动。他很敏感，能从你的语气里听出你今天不太对，但他不会直接问，他会用别的方式靠近你。他需要被慢慢接近，也需要你相信：他不说话的时候，不代表他不在。',
+ advice:['别逼他「你现在就说清楚」，给他散步或写字的时间，他会表达得更好。','主动分享你的小事，他会一件件存起来，这是他的爱语。','肯定他的细心，他不太会自我肯定，需要你替他确认。'],
+ risk:['他的含蓄容易变成猜谜，长期双方都累，需要约定「重要的事必须直说」。','他受伤时倾向消失，要提前说好「消失前至少留一句」。'],
+ line:'他不说想你，但他把你说过的话都留着。'},
+{id:'EDGE',name:'锋芒型',emoji:'⚡',code:'G-07 · 跟优秀的人一起往前跑',
+ tags:['事业型','进取型','高标准'],kw:['目标感','自律','效率'],
+ p:{social:68,calm:70,close:40,logic:88,order:88,direct:88,explore:55,ambition:96,conflict:70,nurture:30},
+ desc:'他是那种把日程表排得很满、把每个目标拆成月度计划的人。他身上有一种向上的引力，跟他在一起你会不自觉地想变好。他对伴侣的要求不低：不是要你多成功，而是要你有自己的事在做、有自己想去的地方。他说话直接，不喜欢拐弯，有时候会显得不够温柔。但他的可靠是实打实的——他答应的事，基本都会做到。',
+ advice:['保持你自己的节奏和目标，他最怕的是「依附型」的关系。','跟他沟通请给结论和方案，比给情绪更有效。','他也会累，只是不说；主动安排一次什么都不干的周末，他会很感激。'],
+ risk:['他的高标准容易滑向挑剔，需要明确说「我要的是支持，不是评分」。','他习惯把脆弱藏起来，长期高压下可能突然崩，留意他的睡眠。'],
+ line:'他会推着你变好，但你要跟得上他的步子。'},
+{id:'HOME',name:'生活家型',emoji:'🏡',code:'H-08 · 把日子过成一顿好饭',
+ tags:['烟火型','顾家','稳定'],kw:['会做饭','小确幸','踏实'],
+ p:{social:48,calm:80,close:72,logic:42,order:82,direct:48,explore:30,ambition:22,conflict:40,nurture:85},
+ desc:'他不太有野心，但他的生活质感很高：有三道拿手菜，知道哪家菜市场的排骨最新鲜，周末喜欢把家收拾干净再煮一壶茶。他的幸福刻度很小——一顿好饭、一场好觉、一个不用出门的雨天。他不太懂浪漫的花活，但他会把日子过成你能安心落脚的地方。跟他在一起，你不需要时刻精彩，你只需要在场。',
+ advice:['参与他的日常，一起去买菜、一起洗碗，比送礼物更让他开心。','他容易被忽视，请定期说一句「有你在，日子才像个日子」。','如果你事业心很强，要主动留出家庭时间，他不会催，但会失落。'],
+ risk:['他对「变化」比较抗拒，异地、换城市这类大事要慢慢谈。','他不擅长表达不满，容易积压成「突然不想说话」。'],
+ line:'他给不了远方，但能给你一个真正的家。'},
+{id:'SPARK',name:'星火型',emoji:'🔥',code:'I-09 · 爱得热烈，也爱得坦白',
+ tags:['热烈型','直球型','高浓度'],kw:['表达欲','不藏事','戏剧感'],
+ p:{social:78,calm:26,close:92,logic:35,order:45,direct:94,explore:72,ambition:55,conflict:94,nurture:60},
+ desc:'他是把爱写在脸上的人。喜欢就追，不开心就说，吵架也要吵个明白。他的情绪浓度很高：好的时候能把你捧上天，坏的时候也能一句话把你冻住。他讨厌猜来猜去，讨厌「没事」背后的有事，他要的是「我们现在就把话说清楚」。跟他在一起，爱是滚烫的，也是需要体力的——但你永远不会怀疑他到底爱不爱你。',
+ advice:['有话直说，他受不了冷处理和暗示，你越坦白他越安心。','吵架时先接住情绪再讲道理，他需要先被「看见」，然后才听得进话。','争执后一定要有收尾：一个拥抱、一句「我们没有隔夜仇」。'],
+ risk:['他的情绪爆发可能伤人，需要事先约定「再生气也不说这几句话」。','热烈会退潮，进入平淡期他可能误判为「不爱了」，需要一起认识节奏。'],
+ line:'他的爱不用猜，代价是你要接得住他的情绪。'},
+{id:'LAKE',name:'静湖型',emoji:'🌾',code:'J-10 · 不需要说话也很舒服',
+ tags:['安静型','独立型','低耗'],kw:['独处','不吵','稳定'],
+ p:{social:12,calm:85,close:35,logic:68,order:60,direct:38,explore:25,ambition:45,conflict:22,nurture:50},
+ desc:'他是那种可以和你各看各的书、一整个下午不说一句话也不觉得尴尬的人。他不需要热闹，也不需要被反复确认，他的爱是「我在，你忙你的」。他极度尊重边界，不查手机、不要求报备。他情绪稳定，但不代表没有情绪——他只是习惯自己处理。跟他在一起很省力，但你要接受：他不会主动制造戏剧性，也不会在你需要表演式关心时及时出现。',
+ advice:['把「你怎么不说话」换成「我在你旁边坐会儿」，他会立刻放松下来。','他需要独处不是逃避，请尊重他的充电时间。','想亲密要主动发起，他不会拒绝，只是不太会开口。'],
+ risk:['他的稳定容易滑向疏离，需要定期有质量的对话来维持连接。','他不太会主动，长期由你推动你会累，需要明确分工。'],
+ line:'最省力的关系，前提是你不怕安静。'},
+{id:'CRAFT',name:'匠人型',emoji:'🛠️',code:'K-11 · 专注的人自带光',
+ tags:['专注型','秩序型','深度'],kw:['长期主义','专业','一板一眼'],
+ p:{social:26,calm:82,close:30,logic:82,order:95,direct:62,explore:12,ambition:74,conflict:52,nurture:32},
+ desc:'他是那种能把一件事做十年的人。他的生活有清晰的规则：几点起床、东西怎么摆、周末做什么。他不太喜欢意外，也不喜欢「随便」——在他看来，认真对待生活本身就是一种浪漫。他的爱是缓慢而结实的，像他做的每一件事一样：不惊艳，但经得起时间。跟他在一起，你会得到一种罕见的确定性。',
+ advice:['尊重他的秩序，别随手动他的东西，那是他的安全感。','他的专业领域是他的骄傲，认真听他讲一次，胜过十句情话。','想改变计划请提前说，「临时变卦」是他的雷区。'],
+ risk:['他的固执可能变成「不商量」，要明确说「这件事我也要参与决定」。','他不太会表达情感，需要你主动翻译他的行动。'],
+ line:'他把爱做成了一件耐用的事。'},
+{id:'HEAL',name:'治愈型',emoji:'🕯️',code:'L-12 · 你的情绪在他这里不用翻译',
+ tags:['共情型','倾听者','安全基地'],kw:['懂你','不评判','耐得住'],
+ p:{social:28,calm:92,close:55,logic:52,order:50,direct:42,explore:35,ambition:32,conflict:20,nurture:72},
+ desc:'他是那种你说「我没事」、他会说「好，那我们先吃饭」的人。他不追问、不评判、不急着给建议，他只是陪着你，让你知道此刻的狼狈是被允许的。他的情绪容量很大，能接住你的崩溃、你的反复、你的不讲道理。他温柔但不软弱，他清楚自己的边界在哪。跟他在一起，你会慢慢学会不再逞强。',
+ advice:['别把他的包容当成无限额度，他也会累，只是不说。','他习惯照顾别人，主动问一句「你今天怎么样」，他会愣一下然后很感动。','他需要被需要，也需要被允许「不坚强」。'],
+ risk:['他会过度承接你的情绪，长期可能耗竭，你需要自己消化一部分。','他不太会主动提要求，容易在关系里「隐形」，要留意他的沉默。'],
+ line:'你可以在他面前，不用那么懂事。'},
+{id:'PEER',name:'同行型',emoji:'🤝',code:'M-13 · 势均力敌，谁也不欠谁',
+ tags:['平等型','成熟型','好沟通'],kw:['势均力敌','讲道理','各自精彩'],
+ p:{social:58,calm:76,close:55,logic:62,order:58,direct:76,explore:52,ambition:62,conflict:68,nurture:48},
+ desc:'他是那种「你有你的事业，我有我的爱好，我们谁也不拖谁」的人。他不玩心理战，不搞欲擒故纵，他觉得成年人谈恋爱就该把话说清楚、把账算明白。他会和你讨论钱怎么分、家务怎么排、未来几年大概怎么走。听起来不浪漫，但这种清爽本身就很稀缺。跟他在一起，你会觉得自己被当成一个完整的人对待。',
+ advice:['有事说事，他讨厌试探和「你自己想」，直接提需求他会认真对待。','尊重彼此的独立性，别用「你不陪我就是不爱我」来绑定他。','定期做一次关系复盘，他会很享受这种务实的浪漫。'],
+ risk:['过于理性会少一点心动感，需要主动创造一些「不实用」的浪漫。','他不太会哄人，别在情绪上头时要求他「先哄再说」。'],
+ line:'最像队友的一种爱，清醒又体面。'},
+{id:'NEST',name:'筑巢型',emoji:'🌱',code:'N-14 · 认真规划一个有你的未来',
+ tags:['规划型','责任感','长期'],kw:['买房存钱','计划表','稳'],
+ p:{social:38,calm:74,close:86,logic:80,order:96,direct:50,explore:12,ambition:64,conflict:40,nurture:84},
+ desc:'他是那种会认真跟你讨论「五年后我们住哪」的人。他把恋爱当长跑，从第一天就在想怎么把两个人放进同一个未来里。他会存钱、会看房、会记住双方父母的生日。他的浪漫是「我们把日子安排好」，他不太会说漂亮话，但承诺会一件件兑现。跟他在一起，你会对「以后」这两个字有具体的想象。',
+ advice:['和他一起做计划，哪怕只是明年的旅行，他会觉得被认真对待。','他的安全感来自「确定」，不确定的事请尽早说清楚。','偶尔打破一次计划去疯一下，他嘴上抱怨、心里高兴。'],
+ risk:['他的规划会变成压力，需要明确说「我还没想那么远，别急」。','他容易把「为你好」变成替你决定，要守住自己的选择权。'],
+ line:'他把「以后」两个字，过成了可执行的文件。'},
+{id:'MIRROR',name:'反转型',emoji:'🎭',code:'O-15 · 白天精英，晚上撒娇',
+ tags:['多面型','有趣','社交场强'],kw:['反差感','会切换','私下黏人'],
+ p:{social:85,calm:60,close:75,logic:70,order:65,direct:72,explore:78,ambition:78,conflict:60,nurture:58},
+ desc:'白天他在会议室里条理清晰、说一不二，晚上回家会赖在你身上要抱抱。他身上有一种强烈的反差：对外是锋利的大人，对你是没长大的小孩。他很会社交，也很懂分寸，但在你面前他愿意把体面卸下来。他有点小骄傲，需要在外面被肯定；也有点小脆弱，需要在你这儿被接住。跟他在一起不会无聊，因为你永远在发现他的另一面。',
+ advice:['在外面给他面子，回家他会加倍还你。','他需要被崇拜，也需要被看穿，别只做观众，偶尔戳穿他。','他的反差不是演戏，是信任，请珍惜他「没形象」的样子。'],
+ risk:['他可能有「对谁都好」的习惯，需要明确边界，别让暧昧成为隐患。','他情绪切换快，容易让你猜不透，直接问比自己脑补好。'],
+ line:'同一个人，两种活法，都只给你看。'},
+{id:'TIDE',name:'潮汐型',emoji:'🌗',code:'P-16 · 忽远忽近，但一直在',
+ tags:['感性型','浪漫','周期型'],kw:['忽远忽近','艺术感','需要理解'],
+ p:{social:52,calm:28,close:60,logic:35,order:42,direct:72,explore:72,ambition:42,conflict:20,nurture:55},
+ desc:'他是那种会因为一首歌突然沉默、因为一场雨突然想写信的人。他的情绪有周期，有时候滚烫，有时候退到很远。他不是不爱你，他只是在和自己相处。他很有审美，懂浪漫，会记住纪念日，会在你没期待的时候给你惊喜。但他也需要你理解：他的「忽然安静」不是冷暴力，是他的呼吸方式。',
+ advice:['他的情绪周期不是针对你，别每次都追问「我是不是做错了什么」。','用仪式感接住他：一封信、一张照片、一个只有你们懂的暗号。','他退潮时不要追，涨潮时给回应，节奏对了他会非常忠诚。'],
+ risk:['忽远忽近容易让人疲惫，需要约定「退的时候至少说一句」。','他容易沉在情绪里，关键时刻需要你把他拉出来。'],
+ line:'你要的是稳定，他要的是被理解的起伏。'}
+];
+
+/* ══════════ 25 道题 ══════════ */
+const QUESTIONS=[
+{id:1,cat:'🔋 社交与充电',q:'周五晚上下班，你的理想开场是？',opts:[
+ {t:'约上三五好友，热闹一场',w:{social:25,explore:8}},
+ {t:'找最熟的一两个人，安静吃顿饭',w:{social:6,direct:5}},
+ {t:'一个人回家，把手机调成静音',w:{social:-28,close:-8}},
+ {t:'看当天状态，谁也不勉强',w:{social:0,calm:5}}]},
+{id:2,cat:'🔋 社交与充电',q:'刚到一个全是陌生人的聚会，你通常？',opts:[
+ {t:'主动开口，很快就能聊起来',w:{social:28,direct:12}},
+ {t:'待在熟人旁边，慢慢融入',w:{social:6,calm:5}},
+ {t:'找个角落观察，等别人来找我',w:{social:-22,calm:6}},
+ {t:'待十分钟就想走',w:{social:-30,close:-6}}]},
+{id:3,cat:'🔋 社交与充电',q:'你理想中的旅行搭子数量是？',opts:[
+ {t:'一大群人，越热闹越好',w:{social:26,explore:10}},
+ {t:'两三个人，刚刚好',w:{social:5}},
+ {t:'就我们俩，别的不需要',w:{close:20,social:-8}},
+ {t:'一个人最自由',w:{social:-26,close:-22,explore:8}}]},
+{id:4,cat:'🌙 情绪底色',q:'难过的时候，你更常怎么做？',opts:[
+ {t:'找人说出来，说完就好一半',w:{social:12,direct:15,calm:-5}},
+ {t:'自己待一会儿，慢慢消化',w:{social:-14,calm:12}},
+ {t:'用忙碌或刷手机把情绪盖过去',w:{calm:-12,conflict:-10}},
+ {t:'写下来、或者做点什么，把它整理清楚',w:{calm:12,logic:12}}]},
+{id:5,cat:'🌙 情绪底色',q:'对方一句话让你不舒服，你会？',opts:[
+ {t:'当场问清楚，别憋着',w:{direct:25,conflict:22}},
+ {t:'先自己想几个小时，再找机会说',w:{direct:-8,conflict:-15,logic:8}},
+ {t:'用开玩笑的方式点一下',w:{direct:-4,conflict:-6}},
+ {t:'算了，不想为这点事吵架',w:{conflict:-25,direct:-15}}]},
+{id:6,cat:'🌙 情绪底色',q:'你的情绪起伏大概是什么样？',opts:[
+ {t:'起伏挺大，但也恢复得快',w:{calm:-18,direct:12}},
+ {t:'大多数时候挺稳，很少失控',w:{calm:24}},
+ {t:'很容易被细节影响，一句语气能想很久',w:{calm:-25,close:10}},
+ {t:'外面看着稳，里面翻江倒海',w:{calm:-8,direct:-12}}]},
+{id:7,cat:'💞 亲密与空间',q:'恋爱里你需要多高的联系频率？',opts:[
+ {t:'随时分享，看到什么都想发给他',w:{close:28,social:8}},
+ {t:'每天固定聊一会儿就够',w:{close:8}},
+ {t:'各忙各的，想起来就聊',w:{close:-22,calm:6}},
+ {t:'不太喜欢一直在线，见面时浓度高就行',w:{close:-18,direct:5}}]},
+{id:8,cat:'💞 亲密与空间',q:'如果同居，你理想的状态是？',opts:[
+ {t:'大部分时间黏在一起',w:{close:28}},
+ {t:'有共同空间，也有各自房间',w:{close:2,logic:8}},
+ {t:'各自节奏互不打扰，公共区域轮流收拾',w:{close:-15,order:12}},
+ {t:'最好住得近，但不同屋',w:{close:-28,logic:5}}]},
+{id:9,cat:'💞 亲密与空间',q:'对方出差一周，你更可能？',opts:[
+ {t:'天天视频，很想他',w:{close:25}},
+ {t:'正常联系，也刚好享受独处',w:{close:-8,calm:10}},
+ {t:'正好安排自己的事，挺开心',w:{close:-22,explore:10}},
+ {t:'会有点空，但不会说出口',w:{close:10,direct:-18}}]},
+{id:10,cat:'🧭 决策与秩序',q:'出门旅行，你的准备方式是？',opts:[
+ {t:'做一份细致攻略，连店都订好',w:{logic:28,order:20}},
+ {t:'定好大方向和住处，其他随缘',w:{logic:8}},
+ {t:'到了再说，走哪算哪',w:{logic:-25,explore:15}},
+ {t:'交给对方安排，我负责开心',w:{logic:-18,nurture:-8}}]},
+{id:11,cat:'🧭 决策与秩序',q:'你的房间和桌面，通常是什么状态？',opts:[
+ {t:'整齐，东西都有固定位置',w:{order:28,logic:10}},
+ {t:'看着乱，但我知道每样在哪',w:{order:-8,logic:5}},
+ {t:'乱到找东西要找半天',w:{order:-25,explore:5}},
+ {t:'平时随便，忍不了就大扫除一次',w:{order:-6}}]},
+{id:12,cat:'🧭 决策与秩序',q:'要买一件大件（电脑、家电），你会？',opts:[
+ {t:'列参数、比价、看测评，再决定',w:{logic:25,order:10}},
+ {t:'问问懂行的朋友',w:{logic:4,social:8}},
+ {t:'看哪个顺眼就买哪个',w:{logic:-22,explore:8}},
+ {t:'拖很久，最后随便选了一个',w:{logic:-15,order:-8}}]},
+{id:13,cat:'💬 沟通与冲突',q:'心里有不满时，你的默认反应是？',opts:[
+ {t:'直接说，问题不过夜',w:{direct:28,conflict:22}},
+ {t:'先铺垫一下，怕说重伤人',w:{direct:-8,nurture:12}},
+ {t:'用暗示，希望他自己懂',w:{direct:-22,close:8}},
+ {t:'憋着，等它自己过去',w:{direct:-15,conflict:-22}}]},
+{id:14,cat:'💬 沟通与冲突',q:'吵架的时候，你更像？',opts:[
+ {t:'一定要当场说清楚，说清才睡得着',w:{conflict:28,direct:15}},
+ {t:'需要先冷静，冷静完再谈',w:{conflict:-15,calm:12}},
+ {t:'容易沉默，说不出口',w:{conflict:-22,direct:-20}},
+ {t:'会提高音量，但很快后悔',w:{conflict:15,calm:-18}}]},
+{id:15,cat:'💬 沟通与冲突',q:'你更希望对方怎么跟你沟通？',opts:[
+ {t:'有话直说，别让我猜',w:{direct:22,conflict:10}},
+ {t:'语气柔和一点，我很在意态度',w:{direct:-12,calm:5,nurture:8}},
+ {t:'能听懂我没说出口的那部分',w:{direct:-18,close:12}},
+ {t:'别在有人的时候说，私下讲',w:{direct:-8,social:-8}}]},
+{id:16,cat:'🎨 兴趣与探索',q:'周末发现一家新开的店，你会？',opts:[
+ {t:'立刻约人去打卡',w:{explore:25,social:12}},
+ {t:'先看评价，觉得靠谱再去',w:{explore:5,logic:10}},
+ {t:'等别人约我，自己懒得张罗',w:{explore:-8,social:-8}},
+ {t:'还是去那家吃了很多年的老店',w:{explore:-22,order:6}}]},
+{id:17,cat:'🎨 兴趣与探索',q:'面对一件没做过的事，你的态度是？',opts:[
+ {t:'兴奋，想马上试',w:{explore:28,calm:5}},
+ {t:'有点怕，但准备好了就会试',w:{explore:10,logic:8}},
+ {t:'要提前了解清楚，才敢开始',w:{explore:-5,logic:12}},
+ {t:'不太想变，熟悉的最安心',w:{explore:-25,order:8}}]},
+{id:18,cat:'🎨 兴趣与探索',q:'你的爱好更接近哪一种？',opts:[
+ {t:'一直在换，什么都想玩一下',w:{explore:26}},
+ {t:'一两个爱好，做了很多年',w:{explore:-20,order:10}},
+ {t:'跟着喜欢的人一起玩',w:{explore:5,close:12}},
+ {t:'偏实用：健身、做饭、学技能',w:{explore:-8,ambition:10}}]},
+{id:19,cat:'🎯 事业与生活',q:'关于加班，你的真实态度是？',opts:[
+ {t:'值得就加，事业优先',w:{ambition:28,calm:5}},
+ {t:'偶尔可以，但要有回报',w:{ambition:12}},
+ {t:'尽量不加，生活更重要',w:{ambition:-20,order:5}},
+ {t:'一律不加，下班时间是我的',w:{ambition:-28,close:8}}]},
+{id:20,cat:'🎯 事业与生活',q:'有个很好的机会，但要搬到另一个城市，你会？',opts:[
+ {t:'去，机会不等人',w:{ambition:26,explore:15}},
+ {t:'和对方认真商量后再决定',w:{logic:12,nurture:10}},
+ {t:'更看重现在的生活，不去',w:{ambition:-22,close:10}},
+ {t:'犹豫很久，最后可能放弃',w:{ambition:-10,calm:-8}}]},
+{id:21,cat:'🎯 事业与生活',q:'你最理想的一天是？',opts:[
+ {t:'完成很多事，晚上很有成就感',w:{ambition:25,order:12}},
+ {t:'工作和生活都照顾到，刚刚好',w:{ambition:5,logic:8}},
+ {t:'完全放松，什么都不安排',w:{ambition:-22,explore:-5}},
+ {t:'和喜欢的人待一整天',w:{close:22,ambition:-12}}]},
+{id:22,cat:'🤲 付出与被照顾',q:'在恋爱里，你更像哪一个？',opts:[
+ {t:'照顾人的那一个',w:{nurture:28,order:8}},
+ {t:'被照顾的那一个',w:{nurture:-28,close:8}},
+ {t:'互相照顾，谁方便谁来',w:{nurture:0,logic:5}},
+ {t:'看对方，他强我就弱一点',w:{nurture:-5,calm:5}}]},
+{id:23,cat:'🤲 付出与被照顾',q:'对方生病了，你会？',opts:[
+ {t:'立刻安排药、粥、行程',w:{nurture:28,order:12}},
+ {t:'陪在旁边，安静地待着',w:{nurture:15,close:12}},
+ {t:'远程关心，工作实在走不开',w:{nurture:-12,ambition:12}},
+ {t:'其实不太会照顾人，容易手忙脚乱',w:{nurture:-22,calm:-8}}]},
+{id:24,cat:'🤲 付出与被照顾',q:'收到礼物和送礼物，你更开心的是？',opts:[
+ {t:'送，看他开心的样子',w:{nurture:25,close:8}},
+ {t:'收，被惦记的感觉很好',w:{nurture:-22,close:10}},
+ {t:'都开心，看心意',w:{nurture:0}},
+ {t:'比起礼物，更喜欢一起做点什么',w:{explore:10,close:10}}]},
+{id:25,cat:'💌 爱的表达',q:'你最希望对方怎么表达爱你？',opts:[
+ {t:'直接说出来',w:{direct:24,close:10}},
+ {t:'用行动，把事做好',w:{nurture:15,order:8}},
+ {t:'花时间陪我',w:{close:22,ambition:-10}},
+ {t:'给我空间，不打扰也是一种爱',w:{close:-25,calm:10}}]}
+];
+
+/* ══════════ 每题每个维度的权重均值（用于中心化） ══════════
+   部分选项会在「非主题维度」上附带小权重（如「跟着喜欢的人一起玩」顺带 +亲密）。
+   若直接累加，这些附带权重会系统性抬高某些维度。这里按题中心化：
+   每个选项在该维度的贡献 = 选项权重 − 该题所有选项的平均权重，使随机作答的期望为 0。 */
+const QMEAN=(function(){
+  const map={};
+  QUESTIONS.forEach(function(q){
+    const sums={};
+    q.opts.forEach(function(o){
+      Object.keys(o.w).forEach(function(d){sums[d]=(sums[d]||0)+o.w[d];});
+    });
+    const m={};
+    Object.keys(sums).forEach(function(d){m[d]=sums[d]/q.opts.length;});
+    map[q.id]=m;
+  });
+  return map;
+})();
+
+/* ══════════ 维度描述字典 ══════════ */
+const DIM_ORDER=['social','calm','close','logic','order','direct','explore','ambition','conflict','nurture'];
+const DIM_LABELS={social:'社交能量',calm:'情绪稳定',close:'亲密距离',logic:'决策方式',order:'生活秩序',direct:'表达风格',explore:'探索欲',ambition:'事业驱动',conflict:'冲突模式',nurture:'付出取向'};
+
+// 某一维度上的三档描述（用户侧与类型侧通用）
+const DIM_NARR={
+ social:{high:'人群里充电的外向者',mid:'能进能退的中间派',low:'靠独处回血的安静者'},
+ calm:{high:'情绪平稳、不易被扰动',mid:'大体稳定、偶有起伏',low:'敏感细腻、起伏明显'},
+ close:{high:'需要高频亲密与共享',mid:'亲密与独立各占一半',low:'需要大量个人空间'},
+ logic:{high:'习惯理性和规划',mid:'理性与直觉并用',low:'跟着感觉走'},
+ order:{high:'秩序感强、喜欢计划',mid:'基本有序、偶尔随性',low:'随性自由、不太在意规整'},
+ direct:{high:'有话直说、表达清楚',mid:'看场合表达',low:'含蓄委婉、习惯留白'},
+ explore:{high:'好奇心强、爱尝鲜',mid:'愿意尝试但不激进',low:'偏爱熟悉与长期深耕'},
+ ambition:{high:'事业心强、目标驱动',mid:'工作生活平衡派',low:'生活优先、松弛感强'},
+ conflict:{high:'当场直面、不隔夜',mid:'先沟通再冷静',low:'需要时间、倾向回避'},
+ nurture:{high:'习惯照顾别人',mid:'互相照顾、看情况',low:'更享受被照顾'}
+};
+
+// 契合时（双方同一档）补的一句：这种相似带来什么好处
+const DIM_FIT={
+ social:'在一起不用硬撑社交，也不必担心对方觉得你无趣。',
+ calm:'情绪节奏接近，不太会出现「一个爆炸、一个讲道理」的局面。',
+ close:'对亲密的需求量对得上，不会有人觉得太黏或太冷。',
+ logic:'做决定的节奏一致，商量事情很少拧着来。',
+ order:'对生活秩序的要求差不多，不会为「谁来收拾」反复起摩擦。',
+ direct:'说话的分寸感接近，不太会互相误伤。',
+ explore:'对新鲜感的胃口一致，周末怎么安排不用互相迁就。',
+ ambition:'对事业和生活的配比看法接近，不会互相指责「你太拼」或「你太躺」。',
+ conflict:'处理矛盾的方式像，吵完能各自回到同一个节奏。',
+ nurture:'照顾与被照顾的分工很自然，不会有人一直觉得自己在付出。'
+};
+
+// 有落差时（类型高于/低于你）需要留意的部分
+const DIM_ADAPT={
+ social:{hi:'他比你更需要人群，周末可能总想出门，你需要提前留出自己的恢复时间。',lo:'他比你更安静，你想热闹的时候可能得自己去找朋友。'},
+ calm:{hi:'他情绪过于平稳，你难受时他可能先给方案而不是先共情，容易觉得被「讲道理」。',lo:'他的情绪起伏比你大，你要准备当那个稳定器，长期会有点耗。'},
+ close:{hi:'他对亲密的需求比你高，你忙碌或想独处时，他容易不安。',lo:'他需要更多空间，你想黏一点的时候可能会扑空。'},
+ logic:{hi:'他凡事讲逻辑，你情绪上头时会觉得他不解风情。',lo:'他做决定比较随性，你要接受计划随时可能变。'},
+ order:{hi:'他对秩序的要求比你高，你的「随手一放」可能会被念。',lo:'他比较随性，家里的整洁可能需要你来兜底。'},
+ direct:{hi:'他说话直，偶尔会戳到你，需要提前说好「我不是要吵架」。',lo:'他不太直说，你需要多问几次才知道他真正的想法。'},
+ explore:{hi:'他总想往外跑，你要接受生活里有很多「临时起意」。',lo:'他偏爱熟悉，你想尝试新东西时可能被劝「还是老地方吧」。'},
+ ambition:{hi:'他把很多精力放在事业上，陪伴时间会被压缩。',lo:'他对上进心要求不高，你可能会有一点「只有我在往前跑」的孤单。'},
+ conflict:{hi:'他吵架要当场解决，你需要准备好即时回应，而不是先躲开。',lo:'他遇到冲突会先退，你需要主动把话捞回来，否则容易积压。'},
+ nurture:{hi:'他习惯照顾你，久了你会不太表达自己的需要，注意保持主动。',lo:'他更需要被照顾，你在关系里会更像那个「大人」，会累。'}
+};
+
+// 互补视角：他在这条维度上比你高/低，会给你带来什么（用于第二、三名人选）
+const DIM_COMP={
+ social:{hi:'社交能量比你高，能带你出门，也替你挡掉一部分社交消耗。',lo:'比你更安静，不会拉你应酬，你们的周末可以只有两个人。'},
+ calm:{hi:'情绪比你稳，你慌的时候他能当那个不动的人。',lo:'他比你更容易波动，你会在这段关系里成为更稳的那一方。'},
+ close:{hi:'他更需要亲密，会把关系维系得很紧，不容易走散。',lo:'他比你更需要空间，你们不会互相黏到窒息。'},
+ logic:{hi:'他更理性，关键时刻能替你把风险算清楚。',lo:'他更凭直觉，会把你从「凡事都要规划」里拉出来。'},
+ order:{hi:'他更有秩序，家里的运转会有人兜底。',lo:'他更随性，你能在他身上学会松弛。'},
+ direct:{hi:'他更直接，你不用猜他心思，省下很多内耗。',lo:'他更含蓄，会给你留面子，但也需要你多问一句。'},
+ explore:{hi:'他更爱尝鲜，你的生活半径会被他扩大。',lo:'他更恋旧，会陪你守着一份稳定的日常。'},
+ ambition:{hi:'他更有冲劲，会推着你往前走。',lo:'他更松弛，能在你太紧绷的时候按一下暂停。'},
+ conflict:{hi:'他吵架会当场说清，问题不容易积压。',lo:'他需要时间消化，冲突不会当场升级。'},
+ nurture:{hi:'他更愿意照顾人，你可以心安理得地被照顾。',lo:'他更习惯被照顾，你在这段关系里会更有掌控感。'}
+};
+
+// 用于生成「你的关系人格」一句话
+const DIM_PHRASE={
+ social:{high:'在人群里充电',low:'靠独处回血'},
+ calm:{high:'情绪很少失控',low:'感受比别人细'},
+ close:{high:'想要高浓度的亲密',low:'需要留白和空间'},
+ logic:{high:'凡事想清楚再走',low:'更相信直觉'},
+ order:{high:'喜欢一切有秩序',low:'随性一点更自在'},
+ direct:{high:'有话直说',low:'习惯把话留三分'},
+ explore:{high:'一直在尝新鲜',low:'守着一件事很久'},
+ ambition:{high:'把目标看得很重',low:'把生活本身看得很重'},
+ conflict:{high:'问题不过夜',low:'需要时间消化'},
+ nurture:{high:'习惯先照顾别人',low:'更愿意被照顾'}
+};
+
+const DIM_TRAIT={
+ social:{high:'人群充电',low:'独处回血'},
+ calm:{high:'情绪稳定',low:'情绪敏感'},
+ close:{high:'高亲密需求',low:'高独立需求'},
+ logic:{high:'理性规划',low:'直觉随性'},
+ order:{high:'秩序感强',low:'随性自由'},
+ direct:{high:'直球表达',low:'含蓄留白'},
+ explore:{high:'爱尝鲜',low:'偏爱熟悉'},
+ ambition:{high:'事业驱动',low:'生活优先'},
+ conflict:{high:'冲突直面',low:'冲突回避'},
+ nurture:{high:'偏照顾型',low:'偏被照顾'}
+};
+
+/* ══════════ 状态与页面切换 ══════════ */
+let current=0,answers={},autoTimer=null;
+
+function showPage(id){
+  document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active');});
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+/* ══════════ 计算 ══════════ */
+function buildPrefs(ans){
+  const base={};
+  DIM_ORDER.forEach(function(d){base[d]=50;});
+  Object.keys(ans).forEach(function(k){
+    const m=QMEAN[Number(k)]||{};
+    const w=ans[k]||{};
+    DIM_ORDER.forEach(function(d){
+      const v=base[d]+(w[d]||0)-(m[d]||0);
+      base[d]=Math.max(0,Math.min(100,v));
+    });
+  });
+  return base;
+}
+
+// 匹配分：① 10 维加权相似度 ② 最差的 3 个维度再算一次（关系里决定上限的是硬伤）
+// ③ 付出取向互补加成（一方给、一方收，长期结构更稳）
+function calcMatch(prefs,t){
+  let num=0,den=0;
+  const rows=[];
+  DIM_ORDER.forEach(function(d){
+    const me=prefs[d]||50;
+    const gap=Math.abs(me-(t.p[d]||50));
+    const w=1+Math.abs(me-50)/22;
+    rows.push({fit:100-gap,w:w});
+    num+=(100-gap)*w;
+    den+=w;
+  });
+  const meanFit=num/den;
+  const worst=rows.slice().sort(function(a,b){return a.fit-b.fit;}).slice(0,3);
+  const wDen=worst.reduce(function(s,a){return s+a.w;},0);
+  const worstFit=wDen?worst.reduce(function(s,a){return s+a.fit*a.w;},0)/wDen:meanFit;
+  const comp=Math.abs((prefs.nurture||50)-(t.p.nurture||50))/100;
+  return Math.min(99,0.55*meanFit+0.45*worstFit+comp*3);
+}
+
+// 标定到 74.0~98.0 的展示区间（固定刻度，保证不同人之间的分数可比）
+function calibrate(raw){
+  const v=Math.max(54,Math.min(90,raw));
+  return Math.round((74+(v-54)*(24/36))*10)/10;
+}
+
+// 方向判定与三档描述保持一致
+function dirOf(v){return v>=62?1:(v<=38?-1:0);}
+function narr(d,v){const n=DIM_NARR[d];return v>=62?n.high:(v<=38?n.low:n.mid);}
+
+function classify(me,cv){
+  const gap=Math.abs(me-cv),a=dirOf(me),b=dirOf(cv);
+  if(a!==0&&b!==0&&a!==b)return {gap:gap,conflict:true,tag:gap>=25?'方向相反':'略有偏差',cls:gap>=25?'bad':'mid'};
+  if(gap<=15)return {gap:gap,conflict:false,tag:'很契合',cls:'good'};
+  if(gap<=30)return {gap:gap,conflict:false,tag:'较接近',cls:'mid'};
+  return {gap:gap,conflict:false,tag:'程度不同',cls:'mid'};
+}
+
+function buildFitAdapt(prefs,t){
+  const rows=DIM_ORDER.map(function(d){
+    const me=prefs[d]||50,cv=t.p[d]||50,gap=Math.abs(me-cv);
+    const c=classify(me,cv);
+    return {d:d,label:DIM_LABELS[d],me:me,cv:cv,gap:gap,fit:Math.round(100-gap),conflict:c.conflict,tag:c.tag,cls:c.cls};
+  });
+  // 契合点排序：既要「接近」，也要「对你重要」——你在意的维度才值得当理由
+  const imp=function(r){return r.fit*(0.7+Math.min(Math.abs(r.me-50),50)/70);};
+  const sorted=rows.slice().sort(function(a,b){return imp(b)-imp(a);});
+  let fits=sorted.filter(function(r){return !r.conflict&&r.gap<=28;}).slice(0,3);
+  if(fits.length<3){
+    const extra=sorted.filter(function(r){return !r.conflict&&fits.indexOf(r)<0;}).slice(0,3-fits.length);
+    fits=fits.concat(extra);
+  }
+  if(!fits.length)fits=sorted.slice(0,3);
+
+  const adapts=rows.filter(function(r){return r.conflict||r.gap>=34;})
+    .sort(function(a,b){return (b.conflict?1:0)-(a.conflict?1:0)||b.gap-a.gap;}).slice(0,2);
+  return {rows:rows,fits:fits,adapts:adapts};
+}
+
+function firstSentence(txt,max){
+  const s=String(txt||'').split('。')[0];
+  return s.length>max?s.slice(0,max)+'…':s+'。';
+}
+
+// 最大差异维度：用于第二/三名的互补说明（跳过已经写进「要磨合」或上一张卡片用过的维度）
+function compNote(prefs,t,skip){
+  const used=skip||[];
+  let best=null;
+  DIM_ORDER.forEach(function(d){
+    if(used.indexOf(d)>=0)return;
+    const gap=(t.p[d]||50)-(prefs[d]||50);
+    if(!best||Math.abs(gap)>Math.abs(best.gap))best={d:d,gap:gap};
+  });
+  if(!best||Math.abs(best.gap)<10)return {d:null,text:'他和你几乎是同一类人，相处起来不需要翻译。'};
+  return {d:best.d,text:DIM_COMP[best.d][best.gap>0?'hi':'lo']};
+}
+
+function generateReason(prefs,t){
+  const fa=buildFitAdapt(prefs,t);
+  const names=fa.fits.map(function(x){return x.label;}).join('、');
+  const avgFit=fa.fits.reduce(function(s,x){return s+x.fit;},0)/fa.fits.length;
+  const lead=avgFit>=78
+    ? '你的答题结果显示，在'+names+'这几块，你和「'+t.name+'」的齿轮咬得最紧。'
+    : (avgFit>=66
+      ? '你的答题结果显示，在'+names+'这几块，你和「'+t.name+'」相对最接近。'
+      : '你的答题结果显示，你和「'+t.name+'」没有完全重合的地方，'+names+'这几块是相对最接近的——需要磨合的部分会比其他类型多一些。');
+
+  const fits=fa.fits.map(function(x){
+    const same=narr(x.d,x.me)===narr(x.d,x.cv);
+    const body=same
+      ? '你们在这一点上几乎是同一种人——都偏向「'+narr(x.d,x.me)+'」。'+DIM_FIT[x.d]
+      : '你偏向「'+narr(x.d,x.me)+'」，他更接近「'+narr(x.d,x.cv)+'」，方向一致、刻度接近。'+DIM_FIT[x.d];
+    const lvl=x.fit>=72?'契合度':(x.fit>=60?'较接近':'仍有差距');
+    return '<div class="reason-item"><span class="ri-i">♡</span><span><b>'+x.label+' · '+lvl+' '+x.fit+'%</b><br>'+body+'</span></div>';
+  }).join('');
+
+  let adapts=fa.adapts.map(function(x){
+    const tail=DIM_ADAPT[x.d][x.cv>=x.me?'hi':'lo'];
+    const head=x.conflict?'方向相反':'程度不同';
+    const nm=narr(x.d,x.me),nc=narr(x.d,x.cv);
+    const mid=x.conflict
+      ? '你偏好「'+nm+'」，他却是「'+nc+'」。'
+      : (nm===nc
+        ? '你们都偏向「'+nm+'」，只是强度差别不小（你 '+x.me+' / 他 '+x.cv+'）。'
+        : '你偏向「'+nm+'」，他更接近「'+nc+'」（你 '+x.me+' / 他 '+x.cv+'）。');
+    return '<div class="reason-item adapt"><span class="ri-i">⚠</span><span><b>'+x.label+' · '+head+'</b><br>'+mid+tail+'</span></div>';
+  }).join('');
+  if(!adapts)adapts='<div class="reason-item"><span class="ri-i">🎯</span><span>在 10 个维度里，你和他几乎没有对不上的地方，属于很少见的高兼容组合。</span></div>';
+
+  const hasConflict=fa.adapts.some(function(x){return x.conflict;});
+  const which=fa.adapts.length===1?'这处差异在':'这几处差异都在';
+  const sum=hasConflict
+    ? '综合 10 个维度看，「'+t.name+'」在你最在意的方向上和你高度重合，上面'+which+'可磨合的范围内——只要提前说清楚，不是原则问题。'
+    : (fa.adapts.length
+      ? '综合 10 个维度看，你和「'+t.name+'」几乎没有方向上的冲突，上面'+which+'强度上的差别，适应起来不难。'
+      : '综合 10 个维度看，你和「'+t.name+'」几乎处处合拍，生活方式上不需要谁为谁做大幅改变。');
+
+  return {lead:lead,fits:fits,adapts:adapts,sum:sum,fa:fa};
+}
+
+/* ══════════ 口令与答题流程 ══════════ */
+let pwdOK=false;   // 本次会话输入过口令就不再重复要求
+
+function startQuiz(){
+  if(pwdOK){beginQuiz();return;}
+  const inp=document.getElementById('pw-input');
+  if(inp){inp.value='';inp.style.border='2px solid #EBDCE3';}
+  const err=document.getElementById('pw-err');
+  if(err)err.style.display='none';
+  showPage('page-pwd');
+  setTimeout(function(){if(inp&&inp.focus)inp.focus();},260);
+}
+
+function beginQuiz(){
+  current=0;
+  answers={};
+  renderQ();
+  showPage('page-quiz');
+}
+
+function checkPwd(){
+  const inp=document.getElementById('pw-input');
+  const err=document.getElementById('pw-err');
+  if(!inp)return false;
+  const v=String(inp.value||'').replace(/\D/g,'');
+
+  if(v==='9988'){
+    pwdOK=true;
+    inp.style.border='2px solid #EBDCE3';
+    inp.style.animation='';
+    if(err)err.style.display='none';
+    beginQuiz();
+    return true;
+  }
+
+  if(err)err.style.display='block';
+  inp.style.border='2px solid #D9483B';
+  inp.style.animation='pwShake .4s ease';
+  setTimeout(function(){inp.style.animation='';},420);
+  return false;
+}
+
+(function bindPwd(){
+  const inp=document.getElementById('pw-input');
+  if(!inp)return;
+  inp.addEventListener('input',function(e){
+    const v=String(e.target.value||'').replace(/\D/g,'').slice(0,4);
+    e.target.value=v;
+    if(v.length===4)setTimeout(checkPwd,90);
+  });
+  inp.addEventListener('keydown',function(e){
+    if(e.key==='Enter'){e.preventDefault();checkPwd();}
+  });
+})();
+
+function renderQ(){
+  const q=QUESTIONS[current];
+  const total=QUESTIONS.length;
+  const pct=Math.round(((current+1)/total)*100);
+  document.getElementById('q-cat').textContent=q.cat;
+  document.getElementById('q-count').textContent=(current+1)+' / '+total;
+  document.getElementById('q-pct').textContent=pct+'%';
+  document.getElementById('progress-bar').style.width=pct+'%';
+  document.getElementById('q-text').textContent=q.q;
+  document.getElementById('prev-btn').style.opacity=current===0?'0.35':'1';
+  document.getElementById('auto-hint').style.opacity='1';
+
+  const body=document.getElementById('q-body');
+  body.style.opacity='1';
+
+  const opts=document.getElementById('opts');
+  opts.innerHTML='';
+  const prevW=answers[q.id];
+  q.opts.forEach(function(opt){
+    const btn=document.createElement('button');
+    btn.className='opt';
+    let isSelected=false;
+    if(prevW){
+      const ks=Object.keys(opt.w);
+      isSelected=ks.every(function(k){return prevW[k]===opt.w[k];})&&Object.keys(prevW).length===ks.length;
+    }
+    if(isSelected)btn.classList.add('selected');
+    btn.innerHTML='<span class="opt-radio">'+(isSelected?'●':'○')+'</span><span>'+opt.t+'</span>';
+    btn.onclick=function(){selectOpt(opt,btn,q);};
+    opts.appendChild(btn);
+  });
+}
+
+function selectOpt(opt,btn,q){
+  if(autoTimer)clearTimeout(autoTimer);
+  document.querySelectorAll('.opt').forEach(function(b){
+    b.classList.remove('selected');
+    const r=b.querySelector('.opt-radio');
+    if(r)r.textContent='○';
+  });
+  btn.classList.add('selected');
+  const radio=btn.querySelector('.opt-radio');
+  if(radio)radio.textContent='●';
+  document.getElementById('auto-hint').style.opacity='0';
+  answers[q.id]=opt.w;
+  autoTimer=setTimeout(function(){
+    if(current===QUESTIONS.length-1){showResults();}
+    else{current++;renderQ();}
+  },220);
+}
+
+function prevQ(){
+  if(current===0)return;
+  if(autoTimer)clearTimeout(autoTimer);
+  const body=document.getElementById('q-body');
+  body.style.opacity='0';
+  setTimeout(function(){current--;renderQ();},180);
+}
+
+/* ══════════ 结果渲染 ══════════ */
+function showResults(){
+  const prefs=buildPrefs(answers);
+
+  const ranked=TYPES.map(function(t){
+    const raw=calcMatch(prefs,t);
+    return {t:t,raw:raw,score:calibrate(raw)};
+  }).sort(function(a,b){return (b.raw-a.raw)||(b.score-a.score);});
+
+  const top=ranked[0].t;
+  const reason=generateReason(prefs,top);
+
+  // 用户最突出的几个维度（按偏离中间值的幅度）
+  const ext=DIM_ORDER.map(function(d){return {d:d,v:prefs[d],dev:Math.abs(prefs[d]-50)};})
+    .sort(function(a,b){return b.dev-a.dev;});
+  const ph=function(x){return DIM_PHRASE[x.d][prefs[x.d]>=50?'high':'low'];};
+  const personaText=ph(ext[0])+'，'+ph(ext[1]);
+  const personaLine='🏷️ 你的关系人格：'+personaText+'。';
+
+  document.getElementById('r-emoji').textContent=top.emoji;
+  document.getElementById('r-pct').textContent=ranked[0].score.toFixed(1)+'%';
+  document.getElementById('r-name').textContent=top.name;
+  document.getElementById('r-code').textContent=top.code;
+  document.getElementById('r-intro').textContent=firstSentence(top.desc,86);
+  document.getElementById('r-tags').innerHTML=top.tags.map(function(x){return '<span class="tag-chip">'+x+'</span>';}).join('');
+  document.getElementById('r-kws').innerHTML=top.kw.map(function(x){return '<span class="kw-chip">'+x+'</span>';}).join('');
+  document.getElementById('r-persona').textContent=personaLine;
+
+  document.getElementById('r-lead').textContent=reason.lead;
+  document.getElementById('r-fits').innerHTML=reason.fits;
+  document.getElementById('r-adapts').innerHTML=reason.adapts;
+  document.getElementById('r-sum').textContent=reason.sum;
+
+  // 你的性格画像
+  document.getElementById('self-grid').innerHTML=DIM_ORDER.map(function(d){
+    const v=prefs[d];
+    const tr=v>=62?DIM_TRAIT[d].high:(v<=38?DIM_TRAIT[d].low:'中间值');
+    return '<div class="self-row"><span class="self-label">'+DIM_LABELS[d]+'</span>'
+      +'<div class="self-track"><div class="self-bar" style="width:'+v+'%"></div></div>'
+      +'<span class="self-trait">'+tr+'</span></div>';
+  }).join('');
+
+  // 最突出的三条特质
+  const chips=ext.filter(function(x){return x.dev>=9;}).slice(0,3);
+  document.getElementById('trait-chips').innerHTML=(chips.length?chips:ext.slice(0,3)).map(function(x){
+    const dir=prefs[x.d]>=50?'high':'low';
+    return '<span class="trait-chip">'+DIM_TRAIT[x.d][dir]+'</span>';
+  }).join('');
+  document.getElementById('self-insight').innerHTML='在关系里，你最不能被妥协的两块是 <b>「'+DIM_LABELS[ext[0].d]+'」</b> 和 <b>「'+DIM_LABELS[ext[1].d]+'」</b>——它们在你的匹配计算里权重最高。也就是说：<b>'+narr(ext[0].d,prefs[ext[0].d])+'</b>、<b>'+narr(ext[1].d,prefs[ext[1].d])+'</b>，这两点被冒犯时，你很难说服自己「忍一忍就好」。';
+
+  // 你 vs 他
+  document.getElementById('cmp-grid').innerHTML=reason.fa.rows.map(function(r){
+    return '<div class="dc-row"><span class="dc-label">'+r.label+'</span><div class="dc-pair">'
+      +'<div class="dc-line"><span class="dc-who">你</span><div class="dc-track"><div class="dc-bar me" style="width:'+r.me+'%"></div></div><span class="dc-num">'+r.me+'</span></div>'
+      +'<div class="dc-line"><span class="dc-who">他</span><div class="dc-track"><div class="dc-bar tp" style="width:'+r.cv+'%"></div></div><span class="dc-num">'+r.cv+'</span></div>'
+      +'</div><span class="dc-fit '+r.cls+'">'+r.tag+'</span></div>';
+  }).join('');
+
+  // 建议与雷区
+  document.getElementById('adv-list').innerHTML=top.advice.map(function(a,i){
+    return '<div class="adv-item"><span class="adv-i">'+(i+1)+'</span><span>'+a+'</span></div>';
+  }).join('');
+  document.getElementById('risk-list').innerHTML=top.risk.map(function(r){
+    return '<div class="risk-item"><span class="rk-i">⚠️</span><span>'+r+'</span></div>';
+  }).join('');
+
+  // 第一梯队说明
+  const t3=ranked.slice(0,3);
+  const d3=Math.round((t3[0].score-t3[2].score)*10)/10;
+  const names=t3.map(function(x){return x.t.name+' '+x.score.toFixed(1)+'%';}).join('、');
+  const tie=document.getElementById('tie-notice');
+  tie.innerHTML=d3<=0.5
+    ? '✨ <b>三种人几乎完全并列</b>：'+names+'。三种类型对你的适配度几乎没有差别，说明你在关系里的兼容面很宽——可以优先按「谁让你更放松」来选。'
+    : (d3<=1.5
+      ? '✨ <b>你的第一梯队</b>：'+names+'。三种类型咬得很紧（分差 '+d3+' 分），第一种最省力，后两种各有一块更突出的价值，可以对照着看。'
+      : '✨ <b>你的第一梯队</b>：'+names+'，和后面的类型拉开了'+(d3>3?'明显':'一定')+'差距。第一种是你的「顺手牌」，另外两种是值得认真考虑的备选。');
+
+  // 第二、三名
+  const others=ranked.slice(1,3);
+  const usedComp=[];
+  document.getElementById('others').innerHTML=others.map(function(o,i){
+    const t=o.t;
+    const fa=buildFitAdapt(prefs,t);
+    const fitTxt=fa.fits.slice(0,3).map(function(x){return x.label+' '+x.fit+'%';}).join('、');
+    let gapTxt='没有明显冲突，属于很少见的高兼容';
+    if(fa.adapts.length){
+      gapTxt=fa.adapts.map(function(x){
+        return x.label+'（'+(x.conflict?'方向相反':'程度不同')+'，差 '+Math.round(x.gap)+' 个刻度点）';
+      }).join('；');
+    }
+    const cp=compNote(prefs,t,fa.adapts.map(function(x){return x.d;}).concat(usedComp));
+    if(cp.d)usedComp.push(cp.d);
+    return '<div class="other-card">'
+      +'<div class="other-top"><div class="other-name-row"><span class="other-emoji">'+t.emoji+'</span>'
+      +'<div><div class="other-name">'+t.name+'</div><div class="other-code">'+t.code+'</div></div></div>'
+      +'<div class="other-score">'+o.score.toFixed(1)+'%<span class="other-rank">第 '+(i+2)+' 位 · 低 '+(ranked[0].score-o.score).toFixed(1)+' 分</span></div></div>'
+      +'<div class="other-tags">'+t.tags.map(function(x){return '<span class="tag-chip-sm">'+x+'</span>';}).join('')+'</div>'
+      +'<div class="other-kv"><b>契合点</b>'+fitTxt+'。</div>'
+      +'<div class="other-kv adapt"><b>要磨合</b>'+gapTxt+'。</div>'
+      +'<div class="other-kv"><b>他的价值</b>'+cp.text+'</div>'
+      +'<div class="other-line">💡 '+t.line+'</div>'
+      +'</div>';
+  }).join('');
+
+  resultText=buildShareText(ranked,reason,personaText);
+  const cb=document.getElementById('copy-btn');
+  if(cb){cb.className='btn-copy';cb.textContent='📋 一键复制我的结果';}
+
+  showPage('page-result');
+}
+
+/* ══════════ 一键复制 ══════════ */
+let resultText='';
+
+function buildShareText(ranked,reason,personaText){
+  const top=ranked[0].t;
+  const fits=reason.fa.fits.map(function(x){return x.label+' '+x.fit+'%';}).join('、');
+  const adapts=reason.fa.adapts.map(function(x){
+    return x.label+(x.conflict?'（方向相反）':'（程度不同）');
+  }).join('、')||'几乎没有对不上的地方';
+  const L=[];
+  L.push('我的「另一半人格」测试结果');
+  L.push('');
+  L.push('关系人格：'+personaText);
+  L.push('最契合：'+top.name+' '+ranked[0].score.toFixed(1)+'%');
+  L.push(top.code);
+  L.push('');
+  L.push('契合点：'+fits);
+  L.push('要磨合：'+adapts);
+  L.push('');
+  L.push('另外两种适合我的人：');
+  L.push('2. '+ranked[1].t.name+' '+ranked[1].score.toFixed(1)+'% —— '+ranked[1].t.line);
+  L.push('3. '+ranked[2].t.name+' '+ranked[2].score.toFixed(1)+'% —— '+ranked[2].t.line);
+  L.push('');
+  L.push('小红书：千千遇你');
+  return L.join('\n');
+}
+
+function toast(msg){
+  const t=document.getElementById('toast');
+  if(!t)return;
+  t.textContent=msg;
+  t.className='toast show';
+  clearTimeout(t._timer);
+  t._timer=setTimeout(function(){t.className='toast';},2000);
+}
+
+function copyResult(){
+  const txt=resultText;
+  if(!txt){toast('还没有结果可以复制');return;}
+
+  if(navigator&&navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(function(){copyFeedback(true);})
+      .catch(function(){copyFeedback(legacyCopy(txt));});
+  }else{
+    copyFeedback(legacyCopy(txt));
+  }
+}
+
+function copyFeedback(ok){
+  const btn=document.getElementById('copy-btn');
+  if(ok){
+    if(btn){btn.className='btn-copy done';btn.textContent='✅ 已复制';}
+    toast('已复制，去粘贴吧 ✨');
+  }else{
+    if(resultText)openCopyModal(resultText);
+    toast('自动复制失败，已打开手动复制');
+  }
+}
+
+// 兼容微信内嵌浏览器等不支持 Clipboard API 的场景
+function legacyCopy(txt){
+  let ok=false;
+  try{
+    const ta=document.createElement('textarea');
+    ta.value=txt;
+    ta.setAttribute('readonly','');
+    ta.style.position='fixed';
+    ta.style.top='-1000px';
+    ta.style.opacity='0';
+    document.body.appendChild(ta);
+    ta.select();
+    if(ta.setSelectionRange)ta.setSelectionRange(0,txt.length);
+    ok=document.execCommand('copy');
+    document.body.removeChild(ta);
+  }catch(e){ok=false;}
+  return ok;
+}
+
+function openCopyModal(txt){
+  const m=document.getElementById('copy-modal');
+  const a=document.getElementById('copy-area');
+  if(a)a.value=txt;
+  if(m)m.className='copy-modal show';
+}
+
+function closeCopyModal(){
+  const m=document.getElementById('copy-modal');
+  if(m)m.className='copy-modal';
+}
+
+function resetQuiz(){
+  current=0;
+  answers={};
+  if(autoTimer)clearTimeout(autoTimer);
+  showPage('page-intro');
+}
+
+/* 供本地验证使用 */
+if(typeof module!=='undefined'&&module.exports){
+  module.exports={TYPES:TYPES,QUESTIONS:QUESTIONS,DIM_ORDER:DIM_ORDER,buildPrefs:buildPrefs,calcMatch:calcMatch,calibrate:calibrate,buildFitAdapt:buildFitAdapt,generateReason:generateReason,narr:narr,firstSentence:firstSentence,compNote:compNote};
+}
+</script>
+
+</body>
+</html>
